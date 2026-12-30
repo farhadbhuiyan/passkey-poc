@@ -1,89 +1,100 @@
-Passkey POC 🔐
+# Passkey POC 🔐
 
-A Proof of Concept (POC) demonstrating passwordless authentication using Passkeys (FIDO2/WebAuthn) with Node.js, Express.js, and PostgreSQL.
+A Proof of Concept demonstrating passwordless authentication using **Passkeys (FIDO2/WebAuthn)** with Node.js, Express.js, Passport.js, and PostgreSQL.
 
-This project explores how modern authentication works using public-key cryptography, allowing users to register and authenticate using device-based authenticators instead of traditional passwords.
-🚀 Features
+The goal is to explore modern passwordless authentication using public-key cryptography and device-based authentication mechanisms.
 
-    Passkey-based passwordless authentication.
-    FIDO2/WebAuthn integration.
-    Public-key credential registration.
-    Secure challenge-response authentication.
-    Express.js-based backend.
-    PostgreSQL database integration.
-    Sequelize ORM for database management.
-    Passport.js authentication integration.
-    EJS-based server-side rendering.
-    Docker-based development environment.
+## 🚀 Features
 
-🛠️ Tech Stack
-Technology	Purpose
-Node.js 19	JavaScript runtime
-Express.js 5	Backend web framework
-EJS	Server-side templating
-PostgreSQL	Relational database
-Sequelize 6	ORM
-Passport.js	Authentication middleware
-passport-fido2-webauthn	FIDO2/WebAuthn integration
-express-session	Session management
-connect-session-sequelize	PostgreSQL-backed session storage
-Docker	Application containerization
-Docker Compose	Container orchestration
-Nodemon	Development server
-📁 Project Structure
+- Passwordless authentication using Passkeys.
+- FIDO2/WebAuthn integration.
+- Public-key credential registration.
+- Challenge-response authentication.
+- Passport.js authentication integration.
+- PostgreSQL database integration.
+- Sequelize ORM.
+- Server-side rendering with EJS.
+- Session management with PostgreSQL.
+- Docker-based development environment.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Node.js | JavaScript runtime |
+| Express.js 5 | Backend framework |
+| Passport.js | Authentication middleware |
+| passport-fido2-webauthn | FIDO2/WebAuthn integration |
+| PostgreSQL | Relational database |
+| Sequelize | ORM |
+| EJS | Template engine |
+| Express Session | Session management |
+| Docker | Containerization |
+| Docker Compose | Container orchestration |
+| Nodemon | Development server |
+
+## 📁 Project Structure
+
 text
 
+```
 passkey-poc/
-├── Dockerfile
-├── docker-compose.yml
-├── .dockerignore
-├── .env
-├── package.json
-├── package-lock.json
-├── index.js
-├── config/
-├── models/
-├── routes/
-├── views/
-└── ...
+│
+├── app/                    # Application modules
+├── config/                 # Application configuration
+├── db/                     # Database-related files
+├── public/                 # Static assets (CSS, JS, images)
+│
+├── docker-compose.yml      # Docker Compose configuration
+├── Dockerfile              # Application Docker image
+├── index.js                # Application entry point
+├── package.json            # Project dependencies and scripts
+├── package-lock.json       # Dependency lock file
+├── README.md               # Project documentation
+│
+└── node_modules/           # Installed dependencies
+```
 
-Note: The directory structure above is illustrative and should be adjusted to match the actual project.
-🔐 How Passkey Authentication Works
+## 🔐 Authentication Overview
 
-This project uses the WebAuthn standard to implement passkey authentication.
-Passkey Registration
+This project uses the WebAuthn standard to implement passwordless authentication.
 
-    The user initiates passkey registration.
-    The server generates a registration challenge.
-    The browser invokes the WebAuthn API.
-    The user's device creates a public-private key pair.
-    The browser sends the registration response to the server.
-    The server verifies the registration response.
-    The public-key credential is stored in the database.
+### Passkey Registration
 
-Passkey Authentication
+1. User initiates passkey registration.
+2. Server generates a registration challenge.
+3. Browser invokes the WebAuthn API.
+4. Authenticator generates a public-private key pair.
+5. Browser sends the registration response to the server.
+6. Server validates the registration response.
+7. Public-key credential information is stored in the database.
 
-    The user initiates authentication.
-    The server generates an authentication challenge.
-    The browser invokes the WebAuthn API.
-    The user verifies their identity using their device.
-    The authenticator signs the challenge using the private key.
-    The browser sends the authentication response to the server.
-    The server verifies the signature and authenticates the user.
+### Passkey Authentication
 
-🐳 Docker Setup
+1. User initiates authentication.
+2. Server generates an authentication challenge.
+3. Browser invokes the WebAuthn API.
+4. User verifies their identity using their device.
+5. Authenticator signs the challenge using the private key.
+6. Browser sends the authentication response to the server.
+7. Server verifies the signature and authenticates the user.
 
-The project uses Docker Compose to run the Node.js application and PostgreSQL database.
-Prerequisites
+## 🐳 Docker Setup
 
-    Docker
-    Docker Compose
+This project uses Docker Compose to run the Node.js application and PostgreSQL database.
 
-Environment Configuration
+### Prerequisites
 
-Create a .env file in the project root.
+- Docker
+- Docker Compose
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
 env
 
+```
 # Application
 PORT=3000
 
@@ -92,100 +103,109 @@ PGUSER=postgres
 PGPASSWORD=your_password
 PGDATABASE=passkey_db
 PGHOST=db
+```
 
-Important: The database hostname is db, which corresponds to the PostgreSQL service name in Docker Compose.
-Build and Run
+**Note:** The PostgreSQL hostname is `db`, corresponding to the database service defined in `docker-compose.yml`.
 
-Build the Docker image and start the application:
+### Start the Application
+
+Build the Docker image and start the containers:
+
 bash
 
+```
 docker compose up --build
+```
 
-Run in detached mode:
+Alternatively, run in detached mode:
+
 bash
 
+```
 docker compose up --build -d
+```
 
-Access the Application
+### Access the Application
 
 Once the containers are running:
 
-Application:
-text
+**Application:**
 
 http://localhost:3000
 
-PostgreSQL:
-Configuration	Value
-Host	localhost
-Port	5442
-Database	passkey_db
-Username	postgres
-Password	Configured in .env
-Docker Services
+**PostgreSQL:**
 
-The Docker Compose configuration consists of two services:
-Service	Description	Port
-web	Node.js application	3000
-db	PostgreSQL database	5442:5432
-Useful Docker Commands
-Command	Description
-docker compose up --build	Build and start containers
-docker compose up -d	Start containers in background
-docker compose down	Stop and remove containers
-docker compose ps	View running containers
-docker compose logs -f	View container logs
-docker compose logs -f web	View application logs
-docker compose logs -f db	View database logs
-docker compose restart web	Restart application
-docker compose down -v	Remove containers and volumes
-📦 Dependencies
-Production Dependencies
+| Configuration | Value |
+| --- | --- |
+| Host | localhost |
+| Port | 5442 |
+| Database | passkey\_db |
+| Username | postgres |
+| Password | Configured in `.env` |
 
-    express - Web application framework.
-    ejs - Server-side templating engine.
-    passport - Authentication middleware.
-    passport-fido2-webauthn - FIDO2/WebAuthn authentication integration.
-    sequelize - Database ORM.
-    pg - PostgreSQL database driver.
-    express-session - Session management.
-    connect-session-sequelize - Sequelize-based session storage.
-    cookie-parser - Cookie parsing middleware.
-    base64url - Base64URL encoding and decoding.
-    uuid - UUID generation.
-    multer - Multipart form-data handling.
-    express-ejs-layouts - EJS layout support.
+### Docker Commands
 
-Development Dependencies
+| Command | Description |
+| --- | --- |
+| `docker compose up --build` | Build and start containers |
+| `docker compose up -d` | Start containers in background |
+| `docker compose down` | Stop and remove containers |
+| `docker compose ps` | Check container status |
+| `docker compose logs -f` | View container logs |
+| `docker compose logs -f web` | View application logs |
+| `docker compose logs -f db` | View database logs |
+| `docker compose restart web` | Restart application |
+| `docker compose down -v` | Remove containers and volumes |
 
-    nodemon - Automatic application restart during development.
-    sequelize-cli - Sequelize command-line interface.
+## 📦 Dependencies
 
-🔒 Security Considerations
+### Main Dependencies
 
-    Never store users' private keys on the application server.
-    Always validate WebAuthn challenges.
-    Verify the relying party ID and origin.
-    Validate authenticator signatures on the server.
-    Use HTTPS in production.
-    Implement challenge expiration and replay protection.
-    Secure session cookies using appropriate security attributes.
-    Store credential public keys securely.
+- **express:** Web application framework.
+- **passport:** Authentication middleware.
+- **passport-fido2-webauthn:** FIDO2/WebAuthn integration.
+- **sequelize:** Database ORM.
+- **pg:** PostgreSQL driver.
+- **express-session:** Session management.
+- **connect-session-sequelize:** PostgreSQL-backed session storage.
+- **ejs:** Server-side templating.
+- **express-ejs-layouts:** EJS layout management.
+- **cookie-parser:** Cookie parsing.
+- **base64url:** Base64URL encoding and decoding.
+- **uuid:** UUID generation.
+- **multer:** Multipart form-data handling.
 
-📚 References
+### Development Dependencies
 
-    Web Authentication API
-    W3C WebAuthn Specification
-    FIDO Alliance
-    Passkeys Developer Resources
-    Passport.js
-    Sequelize Documentation
+- **nodemon:** Automatically restarts the application during development.
+- **sequelize-cli:** Sequelize command-line interface.
 
-🎯 Project Goal
+## 🔒 Security Considerations
 
-The primary goal of this project is to understand and experiment with passwordless authentication using passkeys and the FIDO2/WebAuthn standard.
+- Never store private keys on the application server.
+- Validate WebAuthn challenges.
+- Verify the relying party ID and origin.
+- Validate authenticator signatures.
+- Use HTTPS in production.
+- Implement challenge expiration and replay protection.
+- Secure session cookies.
+- Store credential public keys securely.
 
-This is a Proof of Concept intended for learning, experimentation, and evaluating passkey-based authentication.
-📄 License
+## 📚 References
+
+- [Web Authentication API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API)
+- [W3C WebAuthn Specification](https://www.w3.org/TR/webauthn-3/)
+- [FIDO Alliance](https://fidoalliance.org/)
+- [Passkeys Developer Resources](https://passkeys.dev/)
+- [Passport.js](https://www.passportjs.org/)
+- [Sequelize](https://sequelize.org/)
+
+## 🎯 Project Purpose
+
+This repository is intended for learning, experimentation, and evaluating passwordless authentication using Passkeys and the FIDO2/WebAuthn standard.
+
+It is a Proof of Concept and is not intended for production use without additional security testing and review.
+
+## 📄 License
 
 ISC License.
